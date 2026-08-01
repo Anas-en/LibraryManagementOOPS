@@ -19,6 +19,7 @@ public:
     void issueBook();
     void returnBook();
     void displayStudent();
-
+    int searchbyId();
+    int searchbyName();
 
 };

@@ -32,45 +32,66 @@ void Library::displayBooks(){
     for(Book &book : Library::books){
         book.display();
     }
-    cout<<endl;
+    cout<<endl<<endl;
 }
 
 
 void Library::searchBook(){
-    int ch;
-    cout<<"1.Search by ID."<<endl;
+    int ch,idx;
+    cout<<endl<<"1.Search by ID."<<endl;
     cout<<"2.Search by title "<<endl;
     cout<<"Enter Ch: ";
     try{
         cin>>ch;
-        if(ch<0 && ch>=2 ){
+        if(ch<0 || ch>=2 ){
             cout<<"Enter Choice only 1 or 2"<<endl;
         }
     }
     catch(const char* msg){
         cout<<msg;
     }
-
+    cout<<endl;
     if(ch==1){
-        int b_id;
+        idx = this->searchbyId();
+    }
+    else{
+        idx = this->searchbyName();
+    }
+
+    if(idx ==-1){
+        return;
+    }else{
+        cout<<"Book Found!!!"<<endl;
+        Library::books[idx].bookInfo();
+        return;
+    }
+
+}
+
+int Library::searchbyId(){
+    int b_id;
         cout<<"Enter Book_id: ";
         try{
             cin>>b_id;
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
         }catch(const char* msg){
             cout<<msg;
         }
-
         vector<Book> &books= Library::books;
+        if(b_id >= books.size()){
+            cout<<"Only "<<books.size()<<" books are available"<<endl;
+            return -1;
+        }
         for(int i = 0;i<books.size();i++){
             if(b_id == i){
-                cout<<"Book Found!!!"<<endl;
-                books[i].bookInfo();
-                return;
+                return i;
             }
         }
         cout<<"No book having id "<<b_id<<endl;
-    }
-    else{
+        return -1;
+}
+
+int Library::searchbyName(){
         string book_name;
         cout<<"Enter Book Name: ";
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
@@ -79,12 +100,45 @@ void Library::searchBook(){
         vector<Book> &books = Library::books;
         for(int i = 0;i<books.size();i++){
             if(book_name == books[i].getBookName()){
-                cout<<"Book Found!!!"<<endl;
-                books[i].bookInfo();
-                return;
+                return i;
             }
         }
         cout<<"Book Not found , Or your writing Wrong Name!!"<<endl;
+        return -1;
+}
+
+void Library::removeBook(){
+    int ch,idx;
+    cout<<endl<<"Which Book to Remove: "<<endl;
+    cout<<"1.Search by ID."<<endl;
+    cout<<"2.Search by title "<<endl;
+    cout<<"Enter Ch: ";
+    try{
+        cin>>ch;
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        if(ch<0 || ch>=2 ){
+            cout<<"Enter Choice only 1 or 2"<<endl;
+        }
+    }
+    catch(const char* msg){
+        cout<<msg;
     }
 
+    if(ch==1){
+        idx = this->searchbyId();
+    }
+    else{
+        idx = this->searchbyName();
+    }
+
+    if(idx ==-1){
+        return;
+    }else{
+        cout<<"Book Found!!!"<<endl;
+        Library::books[idx].bookInfo();
+        Library::books.erase(Library::books.begin()+idx);
+
+        cout<<endl<<"Book Removed Successfully!!"<<endl;
+        return;
+    }
 }

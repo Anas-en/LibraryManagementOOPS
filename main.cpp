@@ -13,7 +13,12 @@ int main(){
     library1.displayBooks();
 
     library1.searchBook();
-    library1.searchBook();
+    library1.removeBook();
+    library1.displayBooks();
+
+    library1.addBook();
+    library1.displayBooks();
+
     
     return 0;
 }
