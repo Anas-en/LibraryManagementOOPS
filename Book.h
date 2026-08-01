@@ -16,7 +16,7 @@ public:
     Book(int b_id ,int  total_copy ,string title ,string author );
 
     void display();
-    void issue();
+    int issue();
     void returnBook();
     void bookInfo();
     string getBookName();

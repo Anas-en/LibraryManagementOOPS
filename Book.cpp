@@ -24,14 +24,16 @@ using namespace std;
         cout<<" "<<this->title <<" by "<< this->author <<endl;
         cout<<"total copies: "<<total_copy<<" available copy: "<<available_copy<<" issued_copy"<<endl;
     }
-    void Book::issue(){
+    int Book::issue(){
 
         if(this->available_copy >0){
             cout<<"Issued!!"<<endl;
             cout<<this->title<< " "<<this->author<<endl;
             cout<<"Left Copies"<< --(this->available_copy); 
+            return (this->available_copy)+1;
         }else{
             cout<<"No copy availble "<<endl;
+            return -1;
         }
 
         

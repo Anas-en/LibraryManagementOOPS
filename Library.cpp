@@ -9,22 +9,22 @@ Library::Library(){
 
 }
 
-void Library::addBook(){
-    string title , author;
-    int total_copy;
-    cout<<"Enter Title of book: ";
-    getline(cin , title);
-    cout<<"Enter author of book: ";
-    getline(cin , author);
-    cout<<"Enter Total copy: ";
-    cin>>total_copy;
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+void Library::addBook(int total_copy ,string title ,string author){
+    // string title , author;
+    // int total_copy;
+    // cout<<"Enter Title of book: ";
+    // getline(cin , title);
+    // cout<<"Enter author of book: ";
+    // getline(cin , author);
+    // cout<<"Enter Total copy: ";
+    // cin>>total_copy;
+    // cin.ignore(numeric_limits<streamsize>::max(), '\n');
     int b_id = (Library::books).size(); 
 
     Book obj1 = Book(b_id, total_copy , title , author);
     
     Library::books.push_back(obj1);
-    cout<<endl;
+    // cout<<endl;
 }
 
 void Library::displayBooks(){
@@ -36,7 +36,7 @@ void Library::displayBooks(){
 }
 
 
-void Library::searchBook(){
+int Library::searchBook(){
     int ch,idx;
     cout<<endl<<"1.Search by ID."<<endl;
     cout<<"2.Search by title "<<endl;
@@ -59,13 +59,13 @@ void Library::searchBook(){
     }
 
     if(idx ==-1){
-        return;
+        return -1;
     }else{
         cout<<"Book Found!!!"<<endl;
         Library::books[idx].bookInfo();
-        return;
+        return idx;
     }
-
+    return -1;
 }
 
 int Library::searchbyId(){
@@ -143,23 +143,72 @@ void Library::removeBook(){
     }
 }
 
-void Library::addStudent(){
-    cout<<"Adding Student"<<endl;
+
+void Library::addStudent(string name,string department){
+    // cout<<"Adding Student"<<endl;
+    // string name , department;
+    // cout<<"Student Name: ";
+    // getline(cin ,name);
+    // cout<<"Department: ";
+    // getline(cin , department);
     int st_id  = Library::students.size();
-    string name , department;
-    cout<<"Student Name: ";
-    getline(cin ,name);
-    cout<<"Department: ";
-    getline(cin , department);
 
     Student s1 = Student(st_id , name, department);
     Library::students.push_back(s1);
-    cout<<endl<<"Student Added!!"<<endl;
+    // cout<<endl<<"Student Added!!"<<endl;
 }
 
 void Library::displayStudents(){
     cout<<"Registered Students:"<<endl;
     for(Student St: Library::students){
-        cout<< St.getName()<<"--";
+        cout<< St.getInfo()<<endl;
+    }
+}
+
+int Library::searchStbyId(){
+    int st_id;
+    cout<<"Enter your St.ID: ";
+    try{
+        cin>>st_id;
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    }catch(const char* msg){
+        cout<<msg<<endl;
+    }
+
+    vector<Student> &students = Library::students;
+
+    for(int i = 0;i<students.size();i++){
+        if(i==st_id){
+            return i;
+        }
+    }
+    cout<<"Not Found , Register Yourself!!";
+    return -1;
+}
+
+
+void Library::issueBook(){
+    int idx = searchStbyId();
+    if(idx != -1){
+        cout<<Library::students[idx].getInfo()<<endl;
+        cout<<"which Book to Issue: ";
+        int idxBook =  searchBook();
+        if(idxBook != -1){
+            Book &book1 = Library::books[idxBook];
+            cout<<endl<<"Issuing --"<<book1.getBookName()<<endl;
+            if(book1.issue() > 0){
+                Student St1 = Library::students[idx];
+                St1.BorrowBook(idxBook); 
+                return;
+            }else{
+                cout<<"Not in Stock "<<endl;
+                return;
+            }
+
+        }else{
+            return;
+        }
+    }else{
+        return;
     }
 }
