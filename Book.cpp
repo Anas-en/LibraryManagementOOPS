@@ -16,7 +16,7 @@ using namespace std;
     };
 
     void Book::display(){
-        cout<<this->title <<" "<< this->author <<endl;
+        cout<<this->title <<" by "<< this->author <<endl;
 
     };
     void Book::issue(){
