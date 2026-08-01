@@ -47,3 +47,8 @@ void Student::returnBook(int b_id){
     }
     cout<<"Book not borrowed !!";
 }
+
+string Student::getName(){
+    string getInfo = this->name+" "+this->department;
+    return getInfo;
+}

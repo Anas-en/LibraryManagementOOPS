@@ -13,4 +13,5 @@ public:
     void BorrowBook(int b_id);
     void returnBook(int b_id);
     void display();
+    std::string getName();
 };

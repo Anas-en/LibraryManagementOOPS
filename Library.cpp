@@ -28,7 +28,7 @@ void Library::addBook(){
 }
 
 void Library::displayBooks(){
-    cout<<"Books available: ";
+    cout<<"Books available: "<<endl;
     for(Book &book : Library::books){
         book.display();
     }
@@ -140,5 +140,26 @@ void Library::removeBook(){
 
         cout<<endl<<"Book Removed Successfully!!"<<endl;
         return;
+    }
+}
+
+void Library::addStudent(){
+    cout<<"Adding Student"<<endl;
+    int st_id  = Library::students.size();
+    string name , department;
+    cout<<"Student Name: ";
+    getline(cin ,name);
+    cout<<"Department: ";
+    getline(cin , department);
+
+    Student s1 = Student(st_id , name, department);
+    Library::students.push_back(s1);
+    cout<<endl<<"Student Added!!"<<endl;
+}
+
+void Library::displayStudents(){
+    cout<<"Registered Students:"<<endl;
+    for(Student St: Library::students){
+        cout<< St.getName()<<"--";
     }
 }
