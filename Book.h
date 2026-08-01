@@ -18,6 +18,7 @@ public:
     void display();
     void issue();
     void returnBook();
-    
+    void bookInfo();
+    string getBookName();
     
 };

@@ -13,4 +13,12 @@ public:
     void addBook();
     void displayBooks();
 
+
+    void removeBook();
+    void searchBook();
+    void issueBook();
+    void returnBook();
+    void displayStudent();
+
+
 };

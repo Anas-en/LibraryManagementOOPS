@@ -19,6 +19,11 @@ using namespace std;
         cout<<this->title <<" by "<< this->author <<endl;
 
     };
+    void Book::bookInfo(){
+        cout<<b_id;
+        cout<<" "<<this->title <<" by "<< this->author <<endl;
+        cout<<"total copies: "<<total_copy<<" available copy: "<<available_copy<<" issued_copy"<<endl;
+    }
     void Book::issue(){
 
         if(this->available_copy >0){
@@ -36,4 +41,8 @@ using namespace std;
         cout<<"Returned!!"<<endl;
         cout<<this->title<<" "<<this->author<<endl;
         cout<<"Availble Copies "<<++(this->available_copy);
+    }
+
+    string Book::getBookName(){
+        return this->title;
     }
