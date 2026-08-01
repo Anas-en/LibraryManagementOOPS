@@ -1,0 +1,49 @@
+#include <iostream>
+#include "Student.h"
+
+using namespace std;
+
+Student::Student(int st_id,string name ,string department){
+    this->st_id = st_id;
+    this->name = name;
+    this->department = department;
+
+}
+
+void Student::display(){
+    cout<<endl<<"Student Details"<<endl;
+    cout<<"st_id: "<<this->st_id<<endl;
+    cout<<"Name: "<<this->name<<endl;
+    cout<<"department: "<<(this->department)<<endl;
+
+    if((this->borrowedBooks).size()== 0){
+        cout<<"No books Borrowed!!"<<endl;
+        return;
+    }
+    cout<<"Borrowed Books: "<<endl;
+    for(auto it:this->borrowedBooks){
+        cout<<it<<" ";
+    }
+    cout<<endl;
+}
+
+void Student::BorrowBook(int b_id){
+    cout<<endl<<"Book Boroweed!!"<<endl;
+    (this->borrowedBooks).push_back(b_id);
+    cout<<"Book id: "<< b_id <<endl<<endl;
+    
+}
+
+void Student::returnBook(int b_id){
+    cout<<endl;
+    vector<int>& books= (this->borrowedBooks);
+    for(auto it = books.begin(); it != books.end();){
+        if(*it == b_id){
+            books.erase(it);
+            cout<<"Book Returned!!"<<endl;
+            cout<<"Book Id: "<<b_id;
+            return;
+        }
+    }
+    cout<<"Book not borrowed !!";
+}
