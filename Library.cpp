@@ -9,16 +9,16 @@ Library::Library(){
 
 }
 
-void Library::addBook(int total_copy ,string title ,string author){
-    // string title , author;
-    // int total_copy;
-    // cout<<"Enter Title of book: ";
-    // getline(cin , title);
-    // cout<<"Enter author of book: ";
-    // getline(cin , author);
-    // cout<<"Enter Total copy: ";
-    // cin>>total_copy;
-    // cin.ignore(numeric_limits<streamsize>::max(), '\n');
+void Library::addBook(){
+    string title , author;
+    int total_copy;
+    cout<<"Enter Title of book: ";
+    getline(cin , title);
+    cout<<"Enter author of book: ";
+    getline(cin , author);
+    cout<<"Enter Total copy: ";
+    cin>>total_copy;
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
     int b_id = (Library::books).size(); 
 
     Book obj1 = Book(b_id, total_copy , title , author);
@@ -144,13 +144,13 @@ void Library::removeBook(){
 }
 
 
-void Library::addStudent(string name,string department){
-    // cout<<"Adding Student"<<endl;
-    // string name , department;
-    // cout<<"Student Name: ";
-    // getline(cin ,name);
-    // cout<<"Department: ";
-    // getline(cin , department);
+void Library::addStudent(){
+    cout<<"Adding Student"<<endl;
+    string name , department;
+    cout<<"Student Name: ";
+    getline(cin ,name);
+    cout<<"Department: ";
+    getline(cin , department);
     int st_id  = Library::students.size();
 
     Student s1 = Student(st_id , name, department);
@@ -218,6 +218,11 @@ void Library::returnBook(){
     if(idx != -1){
         int bookid;
         cout<<Library::students[idx].getInfo()<<endl;
+        if(Library::students[idx].nosBook() == 0){
+            cout<<"No Book to return !!"<<endl;
+            return;
+
+        }
         cout<<"which Book to Return: ";
         students[idx].display();
         cout<<"Enter Book id to return ID: ";
@@ -231,10 +236,14 @@ void Library::returnBook(){
 
         int idxBook =  students[idx].returnBook(bookid);
         if(idxBook != -1){
-            Book &book1 = Library::books[idxBook];
-            cout<<endl<<"Returning --"<<book1.getBookName()<<endl;
-            book1.returnBook();
-            cout<<endl;
+            for(Book &book :Library::books){
+                if(book.getBookId()==idxBook){
+                    cout<<endl<<"Returning --"<<book.getBookName()<<endl;
+                    book.returnBook();
+                    cout<<endl;
+                }
+            }
+            
             return;
         }else{
             return;

@@ -20,5 +20,7 @@ public:
     void returnBook();
     void bookInfo();
     string getBookName();
+
+    int getBookId();
     
 };

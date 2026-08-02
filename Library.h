@@ -10,7 +10,7 @@ vector<Book>books;
 public:
     Library();
 
-    void addBook(int total_copy ,string title ,string author);
+    void addBook();
     void displayBooks();
     void removeBook();
     int searchBook(); //returns idx of book OR can say , book_id
@@ -20,7 +20,7 @@ public:
     int searchbyName();
     
     void displayStudents();
-    void addStudent(string name,string department);
+    void addStudent();
     int searchStbyId();
 
 

@@ -37,9 +37,9 @@ void Student::BorrowBook(int b_id){
 int Student::returnBook(int b_id){
     cout<<endl;
     vector<int>& books= (this->borrowedBooks);
-    for(auto it = books.begin(); it != books.end();){
-        if(*it == b_id){
-            books.erase(it);
+    for(int i = 0;i<books.size();i++){
+        if(books[i] == b_id){
+            books.erase(books.begin()+i);
             cout<<"Book Returned!!"<<endl;
             cout<<"Book Id: "<<b_id;
             return b_id;
@@ -57,4 +57,8 @@ string Student::getInfo(){
 
 string Student::getName(){
     return this->name;
+}
+
+int Student::nosBook(){
+    return (this->borrowedBooks).size();
 }

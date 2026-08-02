@@ -48,3 +48,7 @@ using namespace std;
     string Book::getBookName(){
         return this->title;
     }
+
+    int Book::getBookId(){
+        return this->b_id;
+    }

@@ -15,5 +15,6 @@ public:
     void display();
     std::string getInfo();
     std::string getName();
+    int nosBook();
 
 };
