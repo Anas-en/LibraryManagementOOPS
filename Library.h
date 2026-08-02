@@ -23,4 +23,7 @@ public:
     void addStudent(string name,string department);
     int searchStbyId();
 
+
+    //temporary
+    void printInfo(int st_id);
 };

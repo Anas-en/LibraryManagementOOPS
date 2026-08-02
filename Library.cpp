@@ -197,8 +197,8 @@ void Library::issueBook(){
             Book &book1 = Library::books[idxBook];
             cout<<endl<<"Issuing --"<<book1.getBookName()<<endl;
             if(book1.issue() > 0){
-                Student St1 = Library::students[idx];
-                St1.BorrowBook(idxBook); 
+                Student &St1 = Library::students[idx];
+                St1.BorrowBook(idxBook);
                 return;
             }else{
                 cout<<"Not in Stock "<<endl;
@@ -212,3 +212,40 @@ void Library::issueBook(){
         return;
     }
 }
+
+void Library::returnBook(){
+    int idx = searchStbyId();
+    if(idx != -1){
+        int bookid;
+        cout<<Library::students[idx].getInfo()<<endl;
+        cout<<"which Book to Return: ";
+        students[idx].display();
+        cout<<"Enter Book id to return ID: ";
+
+        try{
+            cin>>bookid;
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        }catch(const char* msg){
+            cout<<msg;
+        }
+
+        int idxBook =  students[idx].returnBook(bookid);
+        if(idxBook != -1){
+            Book &book1 = Library::books[idxBook];
+            cout<<endl<<"Returning --"<<book1.getBookName()<<endl;
+            book1.returnBook();
+            cout<<endl;
+            return;
+        }else{
+            return;
+        }
+    }else{
+        return;
+    }
+}
+
+//temporary to check the implentation
+void Library::printInfo(int st_id){
+    Library::students[st_id].display();
+    cout<<endl;
+}  

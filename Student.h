@@ -11,8 +11,9 @@ private:
 public:
     Student(int st_id,std::string name , std::string department);
     void BorrowBook(int b_id);
-    void returnBook(int b_id);
+    int returnBook(int b_id);
     void display();
     std::string getInfo();
     std::string getName();
+
 };

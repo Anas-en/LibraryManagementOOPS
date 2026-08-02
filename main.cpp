@@ -59,6 +59,10 @@ int main(){
 
     // library1.displayStudents();
     library1.issueBook();
+    library1.issueBook();
+    library1.printInfo(0);
+    library1.returnBook();
+    library1.printInfo(0);
     // library1.displayBooks();
 
     // library1.searchBook();

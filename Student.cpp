@@ -16,7 +16,7 @@ void Student::display(){
     cout<<"Name: "<<this->name<<endl;
     cout<<"department: "<<(this->department)<<endl;
 
-    if((this->borrowedBooks).size()== 0){
+    if((this->borrowedBooks).size() == 0){
         cout<<"No books Borrowed!!"<<endl;
         return;
     }
@@ -31,10 +31,10 @@ void Student::BorrowBook(int b_id){
     cout<<endl<<"Book Boroweed!!"<<endl;
     (this->borrowedBooks).push_back(b_id);
     cout<<"Book id: "<< b_id <<endl<<endl;
-    
+    cout<<endl;    
 }
 
-void Student::returnBook(int b_id){
+int Student::returnBook(int b_id){
     cout<<endl;
     vector<int>& books= (this->borrowedBooks);
     for(auto it = books.begin(); it != books.end();){
@@ -42,10 +42,12 @@ void Student::returnBook(int b_id){
             books.erase(it);
             cout<<"Book Returned!!"<<endl;
             cout<<"Book Id: "<<b_id;
-            return;
+            return b_id;
         }
     }
-    cout<<"Book not borrowed !!";
+
+    cout<<"you dont' have the Book, not borrowed !!";
+    return -1;
 }
 
 string Student::getInfo(){
