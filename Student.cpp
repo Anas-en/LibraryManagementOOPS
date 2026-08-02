@@ -77,3 +77,7 @@ void Student::removeBook(int b_id){
 int Student::getSt_id(){
     return this->st_id;
 }
+
+const vector<int>& Student::getBorrowedBook() const{
+    return this->borrowedBooks;
+}

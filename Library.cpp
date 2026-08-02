@@ -276,3 +276,23 @@ void Library::printInfo(int st_id){
 }  
 
 
+void Library::studentInfo(){
+    int st_id= this->searchStbyId();
+    if(st_id != -1){
+        Student& student = this->students[st_id];
+        student.display();
+        cout<<"Books Issued: "<<endl;
+        const vector<int>& books = student.getBorrowedBook();
+        for(int it:books){
+            for(Book book:Library::books){
+                if(book.getBookId() == it){
+                    cout<<it<<" ";
+                    book.display();
+                    cout<<", ";
+                }
+            }
+        }
+    }else{
+        return;
+    }
+}

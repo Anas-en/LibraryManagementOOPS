@@ -18,9 +18,20 @@ v7-> Implemeneted the MENU system !
 
 
 v8-> Deleting a Book , updates the borrowed books ! (implemented)
+    
+v9->Displaying Student Info having books Name (implemented)
+    but having bad data structure storing only , books id in studnets borrowed books
+    
 
     
 Future Updates: 
-    a student can borrow only one copy of a book!, 
+    V2 update
+    a student can borrow only one copy of a book!,
+    will implement new design data strucutre , using unordered_map , hashing  
+    storing books as an object in borrowed books , 
+    changing student id -> form idx to vector -> unordered_map ,  that will reduce the Searching time 
+    resulting in O(log(n)) now , O(N) or someimes O(N^2);
 
-    (working on Option 9)Displaying Student Info having books Name
+    V3 update:
+    will implement Login system , securly login
+    for librarian , and students 

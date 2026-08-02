@@ -24,7 +24,7 @@ public:
     int searchStbyId();
     
     
-
+    void studentInfo();
     //temporary
     void printInfo(int st_id);
 };

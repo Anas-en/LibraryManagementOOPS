@@ -19,6 +19,8 @@ public:
 
     void removeBook(int b_id);
     int getSt_id();
+    const std::vector<int>& getBorrowedBook()const;
+
     
 
 };
