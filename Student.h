@@ -17,4 +17,8 @@ public:
     std::string getName();
     int nosBook();
 
+    void removeBook(int b_id);
+    int getSt_id();
+    
+
 };

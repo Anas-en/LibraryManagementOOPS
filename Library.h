@@ -22,7 +22,8 @@ public:
     void displayStudents();
     void addStudent();
     int searchStbyId();
-
+    
+    
 
     //temporary
     void printInfo(int st_id);

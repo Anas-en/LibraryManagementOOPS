@@ -80,7 +80,8 @@ int main(){
         cout<<"     6 Display Students  "<<endl;
         cout<<"     7 Issue Book  "<<endl;
         cout<<"     8 Return Book  "<<endl;
-        cout<<"     9 Exit  "<<endl;
+        cout<<"     9 Student Info "<<endl;
+        cout<<"     10 Exit  "<<endl;
         cout<<"    =========== "<<endl;
         cout<<"Enter No. to operate: ";
         try{
@@ -118,10 +119,13 @@ int main(){
                 library1.returnBook();
                 break;
             case 9:
-                cout<<"Turning OFF the Library system!!!"<<endl;
+                library1.studentInfo();
+                break;
+            case 10:
+                 cout<<"Turning OFF the Library system!!!"<<endl;
                 return 0;
             default:
-                cout<<"Enter only 1-9 operation !!";
+                cout<<"Enter only 1-10 operation !!";
                 break;
         }
     }

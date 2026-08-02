@@ -62,3 +62,18 @@ string Student::getName(){
 int Student::nosBook(){
     return (this->borrowedBooks).size();
 }
+
+void Student::removeBook(int b_id){
+    vector<int> &borrowBook = this->borrowedBooks;
+    for(int i = 0;i<borrowBook.size();i++){
+        if(borrowBook[i] == b_id){
+            borrowBook.erase(borrowBook.begin()+i);
+            return;
+        }
+    }
+}
+
+
+int Student::getSt_id(){
+    return this->st_id;
+}

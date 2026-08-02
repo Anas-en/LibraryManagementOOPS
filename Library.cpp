@@ -82,11 +82,12 @@ int Library::searchbyId(){
             cout<<"Only "<<books.size()<<" books are available"<<endl;
             return -1;
         }
-        for(int i = 0;i<books.size();i++){
-            if(b_id == i){
-                return i;
+        for(Book &book :books){
+            if(book.getBookId() == b_id){
+                return b_id;
             }
         }
+
         cout<<"No book having id "<<b_id<<endl;
         return -1;
 }
@@ -100,7 +101,7 @@ int Library::searchbyName(){
         vector<Book> &books = Library::books;
         for(int i = 0;i<books.size();i++){
             if(book_name == books[i].getBookName()){
-                return i;
+                return books[i].getBookId();
             }
         }
         cout<<"Book Not found , Or your writing Wrong Name!!"<<endl;
@@ -108,6 +109,7 @@ int Library::searchbyName(){
 }
 
 void Library::removeBook(){
+    //idx = bookid
     int ch,idx;
     cout<<endl<<"Which Book to Remove: "<<endl;
     cout<<"1.Search by ID."<<endl;
@@ -116,7 +118,7 @@ void Library::removeBook(){
     try{
         cin>>ch;
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        if(ch<0 || ch>=2 ){
+        if(ch<0 || ch>2 ){
             cout<<"Enter Choice only 1 or 2"<<endl;
         }
     }
@@ -125,6 +127,7 @@ void Library::removeBook(){
     }
 
     if(ch==1){
+        //idx = book_id
         idx = this->searchbyId();
     }
     else{
@@ -135,9 +138,22 @@ void Library::removeBook(){
         return;
     }else{
         cout<<"Book Found!!!"<<endl;
-        Library::books[idx].bookInfo();
-        Library::books.erase(Library::books.begin()+idx);
+        vector<Book> &books = Library::books;
+        vector<Student> &students = Library::students;
 
+        //removing book from students borrowed , 
+        cout<<"removing Books , students have Borrowed!"<<endl;
+        for(auto &student:students){
+            //removing book , searching ,
+            student.removeBook(idx);
+        }
+
+        for(auto book = books.begin(); book!= books.end();++book){
+            if(book->getBookId() == idx){
+                book->bookInfo();
+                books.erase(books.begin()+idx);
+            }
+        }
         cout<<endl<<"Book Removed Successfully!!"<<endl;
         return;
     }
@@ -258,3 +274,5 @@ void Library::printInfo(int st_id){
     Library::students[st_id].display();
     cout<<endl;
 }  
+
+

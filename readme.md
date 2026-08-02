@@ -14,8 +14,13 @@ v5 -> Connection b/w students and Books inside Library , Students can issue a Bo
 v6-> Implemeted Returning books , along with , updating student borrowed Books , and 
     library Books .
 
+v7-> Implemeneted the MENU system !
+
+
+v8-> Deleting a Book , updates the borrowed books ! (implemented)
+
     
 Future Updates: 
-    Deleting a Book , updates the borrowed books !
     a student can borrow only one copy of a book!, 
-    
+
+    (working on Option 9)Displaying Student Info having books Name
