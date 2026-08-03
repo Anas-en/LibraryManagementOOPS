@@ -18,8 +18,7 @@ public:
     std::vector<Book*>& getBorrowedBook();
     Book* checkBorrowedBook(int b_id);
     int returnBook(Book* book);
-
-
+    
     void display();
     std::string getInfo();
     std::string getName();

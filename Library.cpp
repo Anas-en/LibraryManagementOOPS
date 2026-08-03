@@ -64,6 +64,8 @@ int Library::removeBook(int b_id){
 }
 
 
+
+//we should pass an object rather than values!
 Student* Library::addStudent(string name,string department){
     int st_id  = Library::students.size();
     Student s1 = Student(st_id , name, department);
@@ -105,6 +107,8 @@ std::vector<Student> Library::getStudents(){
     return students;
 }
 
+
+//this is rubbish , if we have student as an object , we  already have the values
 unordered_map<string , string> Library::studentInfo(Student* student){
     //we are assuming , student exists
     unordered_map<string,string> studentinfo;

@@ -188,7 +188,6 @@ int main(){
                 break;
             }
             
-            
             case 8:
             {   
                 int st_id;
