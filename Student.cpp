@@ -10,6 +10,45 @@ Student::Student(int st_id,string name ,string department){
 
 }
 
+void Student::BorrowBook(Book* book){
+    (this->borrowedBooks).push_back(book);
+    return;
+}
+
+std::vector<Book*>& Student::getBorrowedBook(){
+    return borrowedBooks;
+}
+
+
+Book* Student::checkBorrowedBook(int b_id){
+    for(Book* book: this->borrowedBooks){
+        if(book->getBookId() == b_id){
+            return book;
+        }
+    }
+    return nullptr;
+}
+
+
+int Student::returnBook(Book* book){
+    Book* haveBook =  checkBorrowedBook(book->getBookId());
+    if(haveBook != nullptr){
+        return -1;
+    }
+
+    vector<Book*>& books= (this->borrowedBooks);
+    for(int i = 0; i<books.size();i++){
+        if(books[i] == book){
+            book->returnBook();
+            books.erase(books.begin()+i);
+            return 1;
+        }
+    }
+    return -1;
+}
+
+
+
 void Student::display(){
     cout<<endl<<"Student Details"<<endl;
     cout<<"st_id: "<<this->st_id<<endl;
@@ -27,28 +66,6 @@ void Student::display(){
     cout<<endl;
 }
 
-void Student::BorrowBook(int b_id){
-    cout<<endl<<"Book Boroweed!!"<<endl;
-    (this->borrowedBooks).push_back(b_id);
-    cout<<"Book id: "<< b_id <<endl<<endl;
-    cout<<endl;    
-}
-
-int Student::returnBook(int b_id){
-    cout<<endl;
-    vector<int>& books= (this->borrowedBooks);
-    for(int i = 0;i<books.size();i++){
-        if(books[i] == b_id){
-            books.erase(books.begin()+i);
-            cout<<"Book Returned!!"<<endl;
-            cout<<"Book Id: "<<b_id;
-            return b_id;
-        }
-    }
-
-    cout<<"you dont' have the Book, not borrowed !!";
-    return -1;
-}
 
 string Student::getInfo(){
     string getInfo = this->name+" - "+this->department;
@@ -63,21 +80,9 @@ int Student::nosBook(){
     return (this->borrowedBooks).size();
 }
 
-void Student::removeBook(int b_id){
-    vector<int> &borrowBook = this->borrowedBooks;
-    for(int i = 0;i<borrowBook.size();i++){
-        if(borrowBook[i] == b_id){
-            borrowBook.erase(borrowBook.begin()+i);
-            return;
-        }
-    }
-}
-
-
 int Student::getSt_id(){
     return this->st_id;
 }
-
-const vector<int>& Student::getBorrowedBook() const{
-    return this->borrowedBooks;
+string Student::getDepartment(){
+    return this->department;
 }

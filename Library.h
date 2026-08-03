@@ -1,30 +1,39 @@
+#ifndef LIBRARY_H
+#define LIBRARY_H
+
 #include "Book.h"
 #include "Student.h"
-#include "Librarian.h"
+#include <vector>
+#include <string>
+#include <unordered_map>
 
 class Library{
 private:
-vector<Student>students;
-vector<Book>books;
+std::vector<Student>students;
+std::vector<Book>books;
 
 public:
     Library();
 
-    void addBook();
-    void displayBooks();
-    void removeBook();
-    int searchBook(); //returns idx of book OR can say , book_id
-    void issueBook();
-    void returnBook();
-    int searchbyId();
-    int searchbyName();
+    int addBook(int total_copy,std::string title , std::string author);
+    Student* searchStbyId(int st_id);
+    Book* searchbyId(int b_id);
+    Book* searchbyName(std::string title);
+    Student* addStudent(std::string name,std::string department);
+    int issueBook(Student* student, Book* book);
+    int removeBook(int b_id);
+    std::unordered_map<std::string , std::string> studentInfo(Student* student);
+
+
+
+    std::vector<Book> getBooks();
     
-    void displayStudents();
-    void addStudent();
-    int searchStbyId();
+    std::vector<Student> getStudents();
     
     
-    void studentInfo();
+    
     //temporary
     void printInfo(int st_id);
+    // int returnBook(int st_id , int b_id);
 };
+#endif

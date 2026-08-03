@@ -15,40 +15,40 @@ using namespace std;
         this->author = author;
     };
 
-    void Book::display(){
-        cout<<this->title <<" by "<< this->author <<endl;
+    string Book::display(){
+        string info = this->title+" by "+ this->author;
+        return info;
 
     };
+
     void Book::bookInfo(){
         cout<<b_id;
         cout<<" "<<this->title <<" by "<< this->author <<endl;
         cout<<"total copies: "<<total_copy<<" available copy: "<<available_copy<<" issued_copy"<<endl;
     }
+
     int Book::issue(){
-
         if(this->available_copy >0){
-            cout<<"Issued!!"<<endl;
-            cout<<this->title<< " "<<this->author<<endl;
-            cout<<"Left Copies"<< --(this->available_copy); 
-            return (this->available_copy)+1;
-        }else{
-            cout<<"No copy availble "<<endl;
-            return -1;
+            this->available_copy--;
+            this->issued_copy++;
+            return 1;
         }
-
-        
+        return -1;
     }
 
     void Book::returnBook(){
-        cout<<"Returned!!"<<endl;
-        cout<<this->title<<" "<<this->author<<endl;
-        cout<<"Availble Copies "<<++(this->available_copy);
+        (this->available_copy)++;
+        (this->issued_copy) --;
     }
 
-    string Book::getBookName(){
+    std::string Book::getTitle(){
         return this->title;
     }
 
     int Book::getBookId(){
         return this->b_id;
+    }
+
+    int Book::getAvailable_copy(){
+        return this->available_copy;
     }

@@ -9,47 +9,12 @@ int main(){
     // library1.addBook(20, "Computer Organization and Architecture", "Morris Mano");
     // library1.addBook(15, "Operating System Concepts", "Abraham Silberschatz");
     // library1.addBook(18, "Database System Concepts", "Abraham Silberschatz");
-    // library1.addBook(25, "Introduction to Algorithms", "Thomas H. Cormen");
-    // library1.addBook(12, "Data Structures Using C++", "D.S. Malik");
-    // library1.addBook(10, "Computer Networks", "Andrew S. Tanenbaum");
-    // library1.addBook(14, "Modern Operating Systems", "Andrew S. Tanenbaum");
-    // library1.addBook(22, "Artificial Intelligence: A Modern Approach", "Stuart Russell");
-    // library1.addBook(17, "Programming Principles and Practice Using C++", "Bjarne Stroustrup");
-    // library1.addBook(16, "The C++ Programming Language", "Bjarne Stroustrup");
-    // library1.addBook(20, "Clean Code", "Robert C. Martin");
-    // library1.addBook(15, "Design Patterns", "Erich Gamma");
-    // library1.addBook(18, "Head First Java", "Kathy Sierra");
-    // library1.addBook(12, "Effective C++", "Scott Meyers");
-    // library1.addBook(21, "Digital Design", "Morris Mano");
-    // library1.addBook(19, "Compilers: Principles, Techniques, and Tools", "Alfred V. Aho");
-    // library1.addBook(13, "Discrete Mathematics and Its Applications", "Kenneth H. Rosen");
-    // library1.addBook(15, "Software Engineering", "Ian Sommerville");
-    // library1.addBook(11, "Computer Graphics", "Donald Hearn");
-    // library1.addBook(20, "Computer System Architecture", "Morris Mano");
-    // library1.addBook();
-    // library1.addBook();
+   
     // library1.displayBooks();
 
     // library1.addStudent("Mohd Anas", "Computer Engineering");
     // library1.addStudent("Abdul Rahman", "Computer Engineering");
     // library1.addStudent("Aman Khan", "Computer Engineering");
-    // library1.addStudent("Ayesha Fatima", "Computer Engineering");
-    // library1.addStudent("Mohd Faizan", "Computer Engineering");
-    // library1.addStudent("Ali Hassan", "Electronics Engineering");
-    // library1.addStudent("Sana Parveen", "Electrical Engineering");
-    // library1.addStudent("Zaid Ahmed", "Mechanical Engineering");
-    // library1.addStudent("Sara Khan", "Civil Engineering");
-    // library1.addStudent("Hamza Siddiqui", "Information Technology");
-    // library1.addStudent("Arshiya Noor", "Computer Science");
-    // library1.addStudent("Mohd Arif", "Computer Engineering");
-    // library1.addStudent("Syed Hadi", "Computer Engineering");
-    // library1.addStudent("Mariam Ali", "Artificial Intelligence");
-    // library1.addStudent("Taha Khan", "Data Science");
-    // library1.addStudent("Noor Fatima", "Computer Science");
-    // library1.addStudent("Umar Farooq", "Computer Engineering");
-    // library1.addStudent("Hiba Anjum", "Information Technology");
-    // library1.addStudent("Amaan Qureshi", "Computer Engineering");
-    // library1.addStudent("Iqra Sheikh", "Computer Engineering");
 
 
 
@@ -58,14 +23,6 @@ int main(){
     // library1.addStudent();
 
     // library1.displayStudents();
-    // library1.issueBook();
-    // library1.issueBook();
-    // library1.printInfo(0);
-    // library1.returnBook();
-    // library1.printInfo(0);
-    // library1.displayBooks();
-
-    // library1.searchBook();
     // library1.displayBooks();
 
     while(true){
@@ -84,45 +41,212 @@ int main(){
         cout<<"     10 Exit  "<<endl;
         cout<<"    =========== "<<endl;
         cout<<"Enter No. to operate: ";
-        try{
-            cin>>ch;
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        }catch(const char* msg){
-            cout<<endl<<msg<<endl;
-        }
+
+        cin>>ch;
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
 
         switch(ch) {
             case 1:
-                library1.addBook();
+            {
+                int b_id ,total_copy;
+                string title , author , ISBN;
+                cout<<"Adding Book--"<<endl; 
+                cout<<"Enter Book Title: ";
+                getline(cin, title);
+                cout<<"Author: ";
+                getline(cin, author);
+                cout<<"Enter Total Copy: ";
+                cin>>total_copy;
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                b_id=library1.addBook(total_copy , title , author);
+                cout<<"Book added! b Id: "<<b_id<<endl;
                 break;
+            }
             case 2:
-                library1.removeBook();
-                // code block
+            {   
+                int ch;
+                Book* book;
+                cout<<endl<<"1.Search by ID."<<endl;
+                int b_id;
+                cout<<"Enter Book Id: ";
+                cin>>b_id;
+                cin.ignore(numeric_limits<streamsize>::max());
+                int isRemoved = library1.removeBook(b_id);
+                if(isRemoved == 0){
+                    cout<<"Book Not in the Library!!"<<endl;
+                    break;
+                }else if(isRemoved == 1){
+                    cout<<"Book Removed from All Students"<<endl;
+                    cout<<"Book Removed SuccessFully!!"<<endl;
+                    break;
+                }
                 break;
+            }
             case 3:
-                library1.searchBook();
-                break;
-            case 4:
+            {
+                int ch,idx;
+                Book* book;
+                cout<<endl<<"1.Search by ID."<<endl;
+                cout<<"2.Search by title "<<endl;
+                cout<<"Enter Ch: ";
+                cin>>ch;
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                if(ch<0 || ch>2 ){
+                    cout<<"Enter Choice only 1 or 2"<<endl;
+                    break;
+                }
+                if(ch==1){
+                    int b_id;
+                    cout<<"Enter Book Id:";
+                    cin>>b_id;
+                    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                    book = library1.searchbyId(b_id);
+                }
+                else{
+                    string title;
+                    cout<<"Enter Book title to search: ";
+                    getline(cin , title);
+                    book = library1.searchbyName(title);
+                }
+                
+                if(book != nullptr){
+                    cout<<"Book Found!!!"<<endl;
+                    book->bookInfo();
+                }else{
+                    cout<<"No Book Found!"<<endl;
+                }
                 cout<<endl;
-                library1.displayBooks();
                 break;
+            }
+
+            case 4:
+            {
+                vector<Book> books = library1.getBooks();
+                for(Book book: books){
+                    cout<<book.display();
+                }
+                break;
+            }
+
             case 5:
-                library1.addStudent();
+            {
+                cout<<"Adding Student"<<endl;
+                string name , department;
+                cout<<"Student Name: ";
+                getline(cin ,name);
+                cout<<"Department: ";
+                getline(cin , department);
+
+                Student* student = library1.addStudent(name , department);
+                cout<<endl<<"Student Added!! St_id: "<<student->getSt_id()<<endl;
                 break;
+            }
+            
+            //to be implement
             case 6:
-                library1.displayStudents();
+            {
+                vector<Student> students = library1.getStudents();
+                for(Student student: students){
+                    cout<<student.getInfo()<<endl;
+                }
+                cout<<endl;
                 break;
+            }
+
             case 7:
-                library1.issueBook();
+            {
+                int st_id;
+                cout<<"Enter your St. ID: ";
+                cin>>st_id;
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                Student *student = library1.searchStbyId(st_id);
+                if(student != nullptr){
+                    int b_id;
+                    cout<<"Enter Book ID to issue: ";
+                    cin >>b_id;
+                    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                    Book* book = library1.searchbyId(b_id);
+
+                    if(book != nullptr){
+                        int issued = library1.issueBook(student,book);
+                        if(issued){
+                            cout<<book->getTitle()<<" Book Issued !! To";
+                            cout<<student->getInfo()<<endl;
+                            break;
+                        }
+                            cout<<"book Not issued!"<<endl;
+                            break;
+                    }else{
+                        cout<<"No such Book exists !!! Try Again with diff book";
+                        break;
+                    }
+
+                }else{
+                    cout<<"Not a valid ID , Register yourSelf!"<<endl;;
+                    break;
+                }
                 break;
+            }
+            
+            
             case 8:
-                library1.returnBook();
+            {   
+                int st_id;
+                cout<<"Enter your St. ID: ";
+                cin>>st_id;
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                Student *student = library1.searchStbyId(st_id);
+                if(student != nullptr){
+                    int b_id;
+                    cout<<"Enter Book ID to issue: ";
+                    cin >>b_id;
+                    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                    
+                    Book* book = library1.searchbyId(b_id);
+                    if(book != nullptr){
+                        int isReturned = student->returnBook(book);
+                        if(isReturned == 1){
+                            cout<<"Book Returned Succesfully!!";
+                        }else{
+                            cout<<"You have not issued this book !!"<<endl;
+                            break;
+                        } 
+                    }
+                    cout<<"This book is not in library! "<<endl;
+                    break;
+                }else{
+                    cout<<"Not a valid ID , Register yourSelf!"<<endl;
+                    break;
+                }
                 break;
+            }
+           
             case 9:
-                library1.studentInfo();
+            {
+                int st_id;
+                cout<<"Enter st. ID for Info: ";
+                cin >>st_id;
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                Student* student = library1.searchStbyId(st_id);
+                if(student != nullptr){
+                    unordered_map<string,string> studentinfo = library1.studentInfo(student);  
+                    for(auto it:studentinfo){
+                        cout<<it.first<<": "<<it.second<<endl;
+                    }
+                    cout<<"---Books Borrowed---"<<endl;
+                    // vector<Book*> books = student->getBorrowedBook();
+                    for(Book* book:student->getBorrowedBook()){
+                        cout<<book->getTitle()<<"  ";
+                    }
+                    cout<<endl;
+                    break;
+                }
+                cout<<"Student not Registered!!"<<endl;
                 break;
+            }
+            
             case 10:
-                 cout<<"Turning OFF the Library system!!!"<<endl;
+                cout<<"Turning OFF the Library system!!!"<<endl;
                 return 0;
             default:
                 cout<<"Enter only 1-10 operation !!";
