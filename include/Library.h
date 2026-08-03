@@ -1,8 +1,8 @@
 #ifndef LIBRARY_H
 #define LIBRARY_H
 
-#include "Book.h"
-#include "Student.h"
+#include "../include/Book.h"
+#include "../include/Student.h"
 #include <vector>
 #include <string>
 #include <unordered_map>

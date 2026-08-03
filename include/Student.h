@@ -3,7 +3,7 @@
 
 #include <string>
 #include <vector>
-#include "Book.h"
+#include "../include/Book.h"
 
 
 class Student{
@@ -23,13 +23,9 @@ public:
     std::string getInfo();
     std::string getName();
     std::string getDepartment();
+    
     int nosBook();
-
-
     void removeBook(int b_id);
     int getSt_id();
-
-    
-
 };
 #endif

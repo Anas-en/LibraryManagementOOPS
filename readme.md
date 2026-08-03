@@ -1,30 +1,134 @@
-V1 - > Implemented Books Class , Student , 
-V2 - > Implemented Books can display , issue , copies change , 
-        Student , can be added , student have Borrowed books , 
-        adding book to books , when borrow , 
+```text
+README Structure
 
-v3 -> implemented Library Class , connecting Library , to Books and Students
-     In Library , Books can be display , add , remove , issue , 
+1. Project Overview
+    This is a CLI(command Line interface) Library Management System application , runs on x86-64 bit windows system.
+    it is now on only saves the data while running the application.
 
-v4 -> implenetd , Library and Studnets relationship ,In library , studnets can be 
-    add , display all , display a student info borrowed books ,  
+2. Features
+    we have Books , Student , in which we can Add Book , 
+    remove Books by librarian (to be infuture updates) , (having some bugs RN)
+    display all books , display info of the book like available copy , issued copy , 
 
-v5 -> Connection b/w students and Books inside Library , Students can issue a Book.
-
-v6-> Implemeted Returning books , along with , updating student borrowed Books , and 
-    library Books .
-
-v7-> Implemeneted the MENU system !
+    Student can Issue , Return a Book .
+    Can Add student , Display all Students , Display the info of Student , 
+    like St_id ,Name , Department , Books Borrowed .
 
 
-v8-> Deleting a Book , updates the borrowed books ! (implemented)
+3. Folder Structure
+            LibraryManagement/
+        │
+        ├── CMakeLists.txt            (later)
+        ├── Makefile                  (later)
+        ├── README.md
+        ├── .gitignore
+        │
+        ├── include/
+        │   ├── Book.h
+        │   ├── Student.h
+        │   ├── Library.h
+        │   ├── Librarian.h
+        │ 
+        │
+        ├── src/
+        │   ├── main.cpp
+        │   ├── Book.cpp
+        │   ├── Student.cpp
+        │   ├── Library.cpp
+        │   ├── Librarian.cpp
+        │ 
+        │
+        ├── data/
+        │   ├── books.txt
+        │   ├── students.txt
+        │   └── library.dat
+        │
+        │
+        ├── tests/
+        │   ├── test_book.cpp
+        │   ├── test_student.cpp
+        │   └── test_library.cpp
+        │
+        ├── build/
+        │   ├── *.o
+        │   └── library.exe
+        │
+        └── assets/
+            └── screenshots/
+
+4. Class Diagram
     
-v9->Displaying Student Info having books Name (implemented)
-    but having bad data structure storing only , books id in studnets borrowed books
-    
-v10-> updated the codeBase to OOPs Service , controller type having encapsulation .  
-    
-Future Updates: 
+                +------------------------------------------------+
+                |                    Library                     |
+                +------------------------------------------------+
+                | - books : vector<Book>                         |
+                | - students : vector<Student>                   |
+                | - nextBookId : int                             |
+                | - nextStudentId : int                          |
+                +------------------------------------------------+
+                | + addBook(...)                                 |
+                | + removeBook(bookId)                           |
+                | + searchById(bookId) : Book*                   |
+                | + searchByName(title) : Book*                  |
+                | + getBooks() : vector<Book>&                   |
+                |                                                |
+                | + addStudent(...) : Student*                   |
+                | + searchStById(id) : Student*                  |
+                | + getStudents() : vector<Student>&             |
+                |                                                |
+                | + issueBook(Student*, Book*)                   |
+                | + returnBook(Student*, Book*)                  |
+                | + studentInfo(Student*)                        |
+                +------------------------------------------------+
+                                        |                     |
+                                        | contains            | contains
+                                        |                     |
+                                        v                     v
+
+                +--------------------------------+      +----------------------------------+
+                |             Book               |      |             Student             |
+                +--------------------------------+      +----------------------------------+
+                | - b_id : int                   |      | - st_id : int                    |
+                | - title : string               |      | - name : string                  |
+                | - author : string              |      | - department : string            |
+                | - total_copy : int             |      | - borrowedBooks : vector<Book*>  |
+                | - available_copy : int         |      +----------------------------------+
+                | - issued_copy : int            |      | + borrowBook(Book*)              |
+                +--------------------------------+      | + returnBook(Book*)              |
+                | + issue()                      |      | + getBorrowedBooks()             |
+                | + returnBook()                 |      | + display()                      |
+                | + display()                    |      | + getters()                      |
+                | + getters()                    |      +----------------------------------+
+                +--------------------------------+
+
+
+            RelationShip Diagram
+                        +----------------+
+                        |    Library     |
+                        +----------------+
+                        /           \
+                        /             \
+            contains  /               \ contains
+                    /                 \
+                    ▼                   ▼
+                +---------+        +-----------+
+                |  Book   |        | Student   |
+                +---------+        +-----------+
+                                        |
+                                        |
+                                borrows many
+                                        |
+                                        ▼
+                                    +---------+
+                                    |  Book   |
+                                    +---------+
+
+5. How to Build
+    Fork the repo , and open it in terminal , compile the files using g++ compiler
+    (inside the src).../src  g++ .\Book.cpp .\Library.cpp .\Student.cpp .\main.cpp -o ../build/library.exe
+6. How to Run
+    just run the library.exe inside the ./build , in the publish or download from ./build/library.exe
+7. Future Improvements
     V2 update
     a student can borrow only one copy of a book!,
     will implement new design data strucutre , using unordered_map , hashing  
@@ -35,3 +139,5 @@ Future Updates:
     V3 update:
     will implement Login system , securly login
     for librarian , and students 
+
+```
