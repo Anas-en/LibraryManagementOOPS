@@ -8,7 +8,7 @@ README Structure
 2. Features
     we have Books , Student , in which we can Add Book , 
     remove Books by librarian (to be infuture updates) , (having some bugs RN) (NOT WORKING DUE TO POINTER DAGLING!!);
-    
+
     display all books , display info of the book like available copy , issued copy , 
 
     Student can Issue , Return a Book .
@@ -131,10 +131,11 @@ README Structure
 6. How to Run
     just run the library.exe  , in the Releases
 
+    a student can borrow only one copy of a book!,(implemented)
+    
 7. Future Improvements
     V2 update
     should use map<b_id , *book> in library , or <b_id , book>
-    a student can borrow only one copy of a book!,
     will implement new design data strucutre , using unordered_map , hashing  
     storing books as an object in borrowed books , 
     changing student id -> form idx to vector -> unordered_map ,  that will reduce the Searching time 
