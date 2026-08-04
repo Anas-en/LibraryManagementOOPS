@@ -132,12 +132,12 @@ README Structure
     just run the library.exe  , in the Releases
 
     a student can borrow only one copy of a book!,(implemented)
-    
+
 7. Future Improvements
-    V2 update
-    should use map<b_id , *book> in library , or <b_id , book>
+    should use map<b_id , *book> in library , or <b_id , book>( most next important thing)
     will implement new design data strucutre , using unordered_map , hashing  
     storing books as an object in borrowed books , 
+    V2 update
     changing student id -> form idx to vector -> unordered_map ,  that will reduce the Searching time 
     resulting in O(log(n)) now , O(N) or someimes O(N^2);
 
