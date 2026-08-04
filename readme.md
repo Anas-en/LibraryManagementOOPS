@@ -3,11 +3,12 @@ README Structure
 
 1. Project Overview
     This is a CLI(command Line interface) Library Management System application , runs on x86-64 bit windows system.
-    it is now on only saves the data while running the application.
+    it is now on only saves the data while running the application. (No databases yet)
 
 2. Features
     we have Books , Student , in which we can Add Book , 
-    remove Books by librarian (to be infuture updates) , (having some bugs RN)
+    remove Books by librarian (to be infuture updates) , (having some bugs RN) (NOT WORKING DUE TO POINTER DAGLING!!);
+    
     display all books , display info of the book like available copy , issued copy , 
 
     Student can Issue , Return a Book .
@@ -125,11 +126,14 @@ README Structure
 
 5. How to Build
     Fork the repo , and open it in terminal , compile the files using g++ compiler
-    (inside the src).../src  g++ .\Book.cpp .\Library.cpp .\Student.cpp .\main.cpp -o ../build/library.exe
+    (inside the src).../src or just run this ->  g++ .\src\Book.cpp .\src\Library.cpp .\src\Student.cpp .\src\main.cpp -o ./build/library.exe
+    
 6. How to Run
-    just run the library.exe inside the ./build , in the publish or download from ./build/library.exe
+    just run the library.exe  , in the Releases
+
 7. Future Improvements
     V2 update
+    should use map<b_id , *book> in library , or <b_id , book>
     a student can borrow only one copy of a book!,
     will implement new design data strucutre , using unordered_map , hashing  
     storing books as an object in borrowed books , 

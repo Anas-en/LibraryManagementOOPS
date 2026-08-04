@@ -20,10 +20,10 @@ std::vector<Book*>& Student::getBorrowedBook(){
 }
 
 
-Book* Student::checkBorrowedBook(int b_id){
-    for(Book* book: this->borrowedBooks){
-        if(book->getBookId() == b_id){
-            return book;
+Book* Student::checkBorrowedBook(Book* book){
+    for(Book* Book: this->borrowedBooks){
+        if(Book->getBookId() == book->getBookId()){
+            return Book;
         }
     }
     return nullptr;
@@ -31,15 +31,15 @@ Book* Student::checkBorrowedBook(int b_id){
 
 
 int Student::returnBook(Book* book){
-    Book* haveBook =  checkBorrowedBook(book->getBookId());
-    if(haveBook != nullptr){
+    //haveBook is the book student have
+    Book* haveBook =  checkBorrowedBook(book);
+    if(haveBook == nullptr){
         return -1;
     }
-
-    vector<Book*>& books= (this->borrowedBooks);
+    vector<Book*>& books = (this->borrowedBooks);
     for(int i = 0; i<books.size();i++){
-        if(books[i] == book){
-            book->returnBook();
+        if(books[i] == haveBook){
+            haveBook->returnBook();
             books.erase(books.begin()+i);
             return 1;
         }

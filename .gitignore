@@ -2,7 +2,12 @@
 library.exe
 MakeFile
 dataLoad.cpp
-implementation.txt
-critize.txt
-critize2.txt
-oldReadme.md
+
+/data/
+*.txt
+*.md
+
+/build/
+*.exe
+*.o
+*.obj

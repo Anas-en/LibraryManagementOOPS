@@ -16,7 +16,7 @@ public:
     Student(int st_id,std::string name , std::string department);
     void BorrowBook(Book* book);
     std::vector<Book*>& getBorrowedBook();
-    Book* checkBorrowedBook(int b_id);
+    Book* checkBorrowedBook(Book* book);
     int returnBook(Book* book);
     
     void display();

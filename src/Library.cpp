@@ -18,9 +18,6 @@ int Library::addBook(int total_copy,std::string title , std::string author){
 
 Book* Library::searchbyId(int b_id){
         vector<Book> &books= Library::books;
-        if(b_id >= books.size()){
-            return nullptr;
-        }
         for(Book &book :books){
             if(book.getBookId() == b_id){
                 return &book;
@@ -49,12 +46,12 @@ std::vector<Book> Library::getBooks(){
 int Library::removeBook(int b_id){
     Book* book = this->searchbyId(b_id);
     if(book != nullptr){
-        for(Student student: this->students){
+        for(Student& student: this->students){
             student.returnBook(book);
         }
-        vector<Book>& books = Library::books;
+        vector<Book>& books = this->books;
         for(int i = 0;i<books.size();i++){
-            if(book->getBookId() == books[i].getBookId()){
+            if(book == &books[i]){
                 books.erase(books.begin()+i);
                 return 1;
             }

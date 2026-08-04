@@ -4,6 +4,27 @@
 
 using namespace std;
 
+int readInt(const std::string& prompt)
+{
+    int value;
+
+    while (true)
+    {
+        std::cout << prompt;
+
+        if (std::cin >> value)
+        {
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            return value;
+        }
+
+        std::cout << "Invalid input. Please enter a number.\n";
+
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+    }
+}
+
 int main(){
     Library library1 = Library();
     // library1.addBook(20, "Computer Organization and Architecture", "Morris Mano");
@@ -40,17 +61,8 @@ int main(){
         cout<<"     9 Student Info "<<endl;
         cout<<"     10 Exit  "<<endl;
         cout<<"    =========== "<<endl;
-        cout<<"Enter No. to operate: ";
         
-        if (!(cin >> ch)){
-                cout << "Invalid input!\n";
-
-                cin.clear();
-
-                cin.ignore(numeric_limits<streamsize>::max(), '\n');
-
-                continue;
-        }
+        ch = readInt("Enter No. to operate: ");
 
         switch(ch) {
             case 1:
@@ -71,7 +83,8 @@ int main(){
             }
             case 2:
             {   
-                int ch;
+                cout<<"NOT WORKING RIGHT NOW!!"<<endl;
+                break;
                 Book* book;
                 cout<<endl<<"1.Search by ID."<<endl;
                 int b_id;
@@ -95,9 +108,7 @@ int main(){
                 Book* book;
                 cout<<endl<<"1.Search by ID."<<endl;
                 cout<<"2.Search by title "<<endl;
-                cout<<"Enter Ch: ";
-                cin>>ch;
-                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                ch = readInt("Enter Ch: ");
                 if(ch<0 || ch>2 ){
                     cout<<"Enter Choice only 1 or 2"<<endl;
                     break;
@@ -130,7 +141,7 @@ int main(){
             {
                 vector<Book> books = library1.getBooks();
                 for(Book book: books){
-                    cout<<book.display();
+                    cout<<book.display()<<endl;
                 }
                 break;
             }
@@ -163,18 +174,18 @@ int main(){
             case 7:
             {
                 int st_id;
-                cout<<"Enter your St. ID: ";
-                cin>>st_id;
-                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                st_id = readInt("Enter you St. ID: ");
                 Student *student = library1.searchStbyId(st_id);
                 if(student != nullptr){
-                    int b_id;
-                    cout<<"Enter Book ID to issue: ";
-                    cin >>b_id;
-                    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                    int b_id = readInt("Enter Book ID to issue: ");
                     Book* book = library1.searchbyId(b_id);
 
                     if(book != nullptr){
+                        Book* haveBorrowed = student->checkBorrowedBook(book);
+                        if(haveBorrowed != nullptr){
+                            cout<<"Already have this book ! Return this ";
+                            break;
+                        }
                         int issued = library1.issueBook(student,book);
                         if(issued){
                             cout<<book->getTitle()<<" Book Issued !! To";
@@ -197,22 +208,17 @@ int main(){
             
             case 8:
             {   
-                int st_id;
-                cout<<"Enter your St. ID: ";
-                cin>>st_id;
-                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                int st_id = readInt("Enter your St. ID: ");
                 Student *student = library1.searchStbyId(st_id);
                 if(student != nullptr){
-                    int b_id;
-                    cout<<"Enter Book ID to issue: ";
-                    cin >>b_id;
-                    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                    int b_id = readInt("Enter Book ID to issue: ");
                     
                     Book* book = library1.searchbyId(b_id);
                     if(book != nullptr){
                         int isReturned = student->returnBook(book);
                         if(isReturned == 1){
                             cout<<"Book Returned Succesfully!!";
+                            break;
                         }else{
                             cout<<"You have not issued this book !!"<<endl;
                             break;
@@ -229,10 +235,7 @@ int main(){
            
             case 9:
             {
-                int st_id;
-                cout<<"Enter st. ID for Info: ";
-                cin >>st_id;
-                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                int st_id = readInt("Enter st. ID for info: ");
                 Student* student = library1.searchStbyId(st_id);
                 if(student != nullptr){
                     unordered_map<string,string> studentinfo = library1.studentInfo(student);  
